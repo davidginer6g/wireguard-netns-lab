@@ -21,7 +21,8 @@ IMAGE            := wireguard-netns-lab
 DEMO             := wireguard-netns-lab-demo
 LAB_RUN          := docker run --rm --privileged --network none
 
-SHELL_FILES := $(shell git ls-files '*.sh')
+# "=" (not ":=") defers running git until a target actually needs the list.
+SHELL_FILES = $(shell git ls-files '*.sh')
 
 .PHONY: help
 help: ## Show this help
