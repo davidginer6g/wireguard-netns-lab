@@ -1,0 +1,22 @@
+# Criptografía & Credenciales (CRÍTICO)
+keys/*.key
+*.key
+
+# Bases de datos y archivos de estado local
+db/*.db
+*.log
+*.tmp
+/tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+.pytest_cache/
+
+# OS / IDEs
+.DS_Store
+.vscode/
+.idea/
