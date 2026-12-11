@@ -1,0 +1,26 @@
+[project]
+name = "netprobe"
+version = "1.0.0"
+description = "WireGuard tunnel health probe for wireguard-netns-lab"
+requires-python = ">=3.11"
+license = "MIT"
+# Standard library only: nothing to install at runtime.
+dependencies = []
+
+[project.scripts]
+netprobe = "netprobe.__main__:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, UP modern syntax,
+# B likely bugs, SIM simplifications, RUF ruff-specific checks.
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
