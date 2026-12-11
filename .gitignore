@@ -1,9 +1,13 @@
 # Criptografía & Credenciales (CRÍTICO)
 keys/*.key
 *.key
+.env
+.env.*
+!.env.example
 
 # Bases de datos y archivos de estado local
 db/*.db
+*.db-journal
 *.log
 *.tmp
 /tmp/
