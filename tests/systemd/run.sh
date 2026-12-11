@@ -40,7 +40,7 @@ check "wg-lab.service pulled in and active" active "$(in_box systemctl is-active
 check "netprobe.service active" active "$(in_box systemctl is-active netprobe.service || true)"
 check "namespaces visible outside the unit" 2 "$(in_box ip netns list | grep -cE '^wg-(alpha|beta)' || true)"
 check "netprobe reports ONLINE in the journal" yes \
-    "$(in_box journalctl -u netprobe.service --no-pager | grep -q 'status=ONLINE' && echo yes || echo no)"
+    "$(in_box journalctl -u netprobe.service --no-pager | grep -c 'status=ONLINE' >/dev/null && echo yes || echo no)"
 check "database in StateDirectory" yes \
     "$(in_box test -s /var/lib/netprobe/netprobe.db && echo yes || echo no)"
 
