@@ -1,26 +1,22 @@
-# Criptografía & Credenciales (CRÍTICO)
-keys/*.key
+# Secrets: never commit keys or real environment files
 *.key
 .env
 .env.*
 !.env.example
 
-# Bases de datos y archivos de estado local
-db/*.db
+# Runtime data
+*.db
 *.db-journal
 *.log
-*.tmp
-/tmp/
 
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
 .venv/
-env/
 .pytest_cache/
+.ruff_cache/
 
-# OS / IDEs
+# OS / editors
 .DS_Store
 .vscode/
 .idea/
