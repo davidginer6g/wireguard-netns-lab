@@ -1,0 +1,46 @@
+[Unit]
+Description=netprobe: WireGuard tunnel health probe
+Documentation=https://github.com/davidginer6g/wireguard-netns-lab
+# Needs the lab; restarting/stopping the lab restarts/stops the probe too.
+Requires=wg-lab.service
+After=wg-lab.service
+PartOf=wg-lab.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/wireguard-netns-lab/lab.env
+Environment=PYTHONPATH=/opt/wireguard-netns-lab/src PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m netprobe
+# SQLite file in /var/lib/netprobe (exported as $STATE_DIRECTORY).
+StateDirectory=netprobe
+Restart=on-failure
+RestartSec=5
+
+# "ip netns exec" needs CAP_SYS_ADMIN (setns, mount) and ping CAP_NET_RAW.
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+# "ip netns exec" enters the lab's network namespace and creates a mount
+# namespace for its own /sys: allow exactly those two namespace types.
+RestrictNamespaces=net mnt
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

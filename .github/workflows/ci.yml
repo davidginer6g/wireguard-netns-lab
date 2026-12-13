@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint and secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, so gitleaks can scan every commit
+      - run: make lint
+      - run: make secrets
+
+  unit:
+    name: Unit tests (pytest)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test
+
+  integration:
+    name: Lab integration (namespaces + WireGuard)
+    runs-on: ubuntu-24.04
+    needs: [unit]
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test-integration
+
+  systemd:
+    name: systemd units
+    runs-on: ubuntu-24.04
+    needs: [unit]
+    steps:
+      - uses: actions/checkout@v7
+      - run: make verify-units
+      - run: make test-systemd

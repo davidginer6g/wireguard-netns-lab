@@ -1,0 +1,28 @@
+[Unit]
+Description=WireGuard netns lab: two network namespaces joined by a WireGuard tunnel
+Documentation=https://github.com/davidginer6g/wireguard-netns-lab
+
+[Service]
+# Run "up" once and stay "active" until stopped, then run "down".
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/wireguard-netns-lab/lab.env
+ExecStart=/opt/wireguard-netns-lab/scripts/lab.sh up
+ExecStop=/opt/wireguard-netns-lab/scripts/lab.sh down
+
+# Only the privileges ip/wg/tc need.
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# Deliberately NO ProtectSystem=, ProtectHome=, PrivateTmp= or similar:
+# they run the service in a private mount namespace, and "ip netns add"
+# publishes each namespace as a bind mount under /run/netns. Made inside a
+# private mount namespace, that mount would be invisible to the rest of the
+# system (and to netprobe.service).
+
+[Install]
+WantedBy=multi-user.target
