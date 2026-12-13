@@ -20,3 +20,7 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Personal notes, kept local only
+LEARN.md
+CLAUDE.md
